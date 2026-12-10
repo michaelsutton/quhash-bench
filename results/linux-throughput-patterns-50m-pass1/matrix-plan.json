@@ -1,0 +1,57 @@
+{
+  "initial": 50000000,
+  "warmup": 23175,
+  "transitions": 1800,
+  "preset": "lowio",
+  "passes": 1,
+  "require_seed_sweep": true,
+  "traces": {
+    "uniform": "1785d3cc0a418c56c00ab6b22f6772a67a06aa5bac004bf7990c6aa0282c1fb1",
+    "young-churn": "3499ab781a4c1a956b50de7dfac9bbcd90d03e6dd0067e63f58d45414c248fb2",
+    "spend-wave": "bfa547d3c6121bb33601f2f805307e4a689fd580282b7a909da28ebfab730378"
+  },
+  "schedule": [
+    {
+      "folder": "r01-uniform",
+      "pass": 1,
+      "dataset": "uniform",
+      "schemes": [
+        "store",
+        "muhash",
+        "dense-32-leaf-cache",
+        "page-merge",
+        "page-merge-reuse75",
+        "page-merge-adaptive",
+        "page-merge-adaptive-reuse75"
+      ]
+    },
+    {
+      "folder": "r01-young-churn",
+      "pass": 1,
+      "dataset": "young-churn",
+      "schemes": [
+        "dense-32-leaf-cache",
+        "page-merge",
+        "page-merge-reuse75",
+        "page-merge-adaptive",
+        "page-merge-adaptive-reuse75",
+        "store",
+        "muhash"
+      ]
+    },
+    {
+      "folder": "r01-spend-wave",
+      "pass": 1,
+      "dataset": "spend-wave",
+      "schemes": [
+        "page-merge-reuse75",
+        "page-merge-adaptive",
+        "page-merge-adaptive-reuse75",
+        "store",
+        "muhash",
+        "dense-32-leaf-cache",
+        "page-merge"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/target/
+/scratch/
+*.pdb
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+/report/*/main.log
+/report/*/main.out
+/report/*/main.pdf
+__pycache__/
+/results/**/base/
+/results/**/report/
+/results/**/change/

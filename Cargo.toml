@@ -1,0 +1,57 @@
+[package]
+name = "quhash-bench"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[features]
+simpa-calibration = []
+queue-oneshot = []
+# Compare digest widths within BLAKE2b. queue-blake3 takes precedence if both are set.
+queue-blake2b-256 = []
+queue-blake3 = []
+parallel-frames = []
+page-reuse = []
+# Opt in to the size-limited CPU-only queue measurement.
+resident-kernel = []
+
+[[bin]]
+name = "simpa-trace"
+path = "tools/simpa_trace.rs"
+required-features = ["simpa-calibration"]
+
+[[bench]]
+name = "commitments"
+harness = false
+
+[[bench]]
+name = "ram"
+harness = false
+
+[dependencies]
+anyhow = "1"
+bincode = "1.3.3"
+clap = { version = "4", features = ["derive"] }
+kaspa-consensus-core = { path = "../../rusty-kaspa/consensus/core", default-features = false, features = ["std"] }
+kaspa-hashes = { path = "../../rusty-kaspa/crypto/hashes", default-features = false, features = ["std"] }
+kaspa-muhash = { path = "../../rusty-kaspa/crypto/muhash" }
+kaspa-database = { path = "../../rusty-kaspa/database" }
+kaspa-utils = { path = "../../rusty-kaspa/utils", default-features = false, features = ["fd_budget"] }
+rayon = "1"
+rocksdb = "0.24.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+
+[dev-dependencies]
+criterion = "0.5.1"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[profile.release]
+overflow-checks = true

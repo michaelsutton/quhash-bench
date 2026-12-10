@@ -1,0 +1,404 @@
+{
+  "settings": {
+    "QUHASH_PROFILES": "simpa-1s",
+    "QUHASH_INITIAL": "250000",
+    "QUHASH_PREROLL": "45",
+    "QUHASH_TRANSITIONS": "45",
+    "QUHASH_PAGE_SIZE": "64",
+    "QUHASH_SEED": "424242",
+    "QUHASH_CPU": "true",
+    "QUHASH_PHASES": "false",
+    "QUHASH_SAMPLES": "10",
+    "QUHASH_WARMUP_MS": "600",
+    "QUHASH_MEASUREMENT_MS": "3000"
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "order": [
+    [
+      1,
+      "muhash",
+      1
+    ],
+    [
+      1,
+      "blake3-256",
+      1
+    ],
+    [
+      1,
+      "blake2b-384",
+      1
+    ],
+    [
+      1,
+      "blake2b-256",
+      1
+    ],
+    [
+      1,
+      "blake3-256",
+      2
+    ],
+    [
+      1,
+      "blake2b-256",
+      2
+    ],
+    [
+      1,
+      "muhash",
+      2
+    ],
+    [
+      1,
+      "blake2b-384",
+      2
+    ],
+    [
+      1,
+      "blake2b-384",
+      8
+    ],
+    [
+      1,
+      "muhash",
+      8
+    ],
+    [
+      1,
+      "blake2b-256",
+      8
+    ],
+    [
+      1,
+      "blake3-256",
+      8
+    ],
+    [
+      1,
+      "blake2b-256",
+      4
+    ],
+    [
+      1,
+      "blake2b-384",
+      4
+    ],
+    [
+      1,
+      "blake3-256",
+      4
+    ],
+    [
+      1,
+      "muhash",
+      4
+    ],
+    [
+      2,
+      "blake2b-256",
+      2
+    ],
+    [
+      2,
+      "blake2b-384",
+      2
+    ],
+    [
+      2,
+      "blake3-256",
+      2
+    ],
+    [
+      2,
+      "muhash",
+      2
+    ],
+    [
+      2,
+      "blake2b-384",
+      4
+    ],
+    [
+      2,
+      "muhash",
+      4
+    ],
+    [
+      2,
+      "blake2b-256",
+      4
+    ],
+    [
+      2,
+      "blake3-256",
+      4
+    ],
+    [
+      2,
+      "blake3-256",
+      1
+    ],
+    [
+      2,
+      "blake2b-256",
+      1
+    ],
+    [
+      2,
+      "muhash",
+      1
+    ],
+    [
+      2,
+      "blake2b-384",
+      1
+    ],
+    [
+      2,
+      "muhash",
+      8
+    ],
+    [
+      2,
+      "blake3-256",
+      8
+    ],
+    [
+      2,
+      "blake2b-384",
+      8
+    ],
+    [
+      2,
+      "blake2b-256",
+      8
+    ],
+    [
+      3,
+      "muhash",
+      4
+    ],
+    [
+      3,
+      "blake3-256",
+      4
+    ],
+    [
+      3,
+      "blake2b-384",
+      4
+    ],
+    [
+      3,
+      "blake2b-256",
+      4
+    ],
+    [
+      3,
+      "blake3-256",
+      8
+    ],
+    [
+      3,
+      "blake2b-256",
+      8
+    ],
+    [
+      3,
+      "muhash",
+      8
+    ],
+    [
+      3,
+      "blake2b-384",
+      8
+    ],
+    [
+      3,
+      "blake2b-384",
+      2
+    ],
+    [
+      3,
+      "muhash",
+      2
+    ],
+    [
+      3,
+      "blake2b-256",
+      2
+    ],
+    [
+      3,
+      "blake3-256",
+      2
+    ],
+    [
+      3,
+      "blake2b-256",
+      1
+    ],
+    [
+      3,
+      "blake2b-384",
+      1
+    ],
+    [
+      3,
+      "blake3-256",
+      1
+    ],
+    [
+      3,
+      "muhash",
+      1
+    ],
+    [
+      4,
+      "blake2b-256",
+      8
+    ],
+    [
+      4,
+      "blake2b-384",
+      8
+    ],
+    [
+      4,
+      "blake3-256",
+      8
+    ],
+    [
+      4,
+      "muhash",
+      8
+    ],
+    [
+      4,
+      "blake2b-384",
+      1
+    ],
+    [
+      4,
+      "muhash",
+      1
+    ],
+    [
+      4,
+      "blake2b-256",
+      1
+    ],
+    [
+      4,
+      "blake3-256",
+      1
+    ],
+    [
+      4,
+      "blake3-256",
+      4
+    ],
+    [
+      4,
+      "blake2b-256",
+      4
+    ],
+    [
+      4,
+      "muhash",
+      4
+    ],
+    [
+      4,
+      "blake2b-384",
+      4
+    ],
+    [
+      4,
+      "muhash",
+      2
+    ],
+    [
+      4,
+      "blake3-256",
+      2
+    ],
+    [
+      4,
+      "blake2b-384",
+      2
+    ],
+    [
+      4,
+      "blake2b-256",
+      2
+    ]
+  ],
+  "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "bench_revision": "92386307535b8f68c3a4dc9465c56c597d34b6e3120e251f5bee110de39ec43d",
+  "kaspa_revision": "68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1",
+  "trace_sha256": "1785d3cc0a418c56c00ab6b22f6772a67a06aa5bac004bf7990c6aa0282c1fb1",
+  "binaries": {
+    "blake3-256": "7ac920dcd8c1a6388602bc5d734a0bd0421ef6ace3bb6549a3dff20bd446fd55",
+    "blake2b-256": "2aaa322ba704681add1dd4d18204ef4fa243fd138bcf9ba985fb8f67cf6e57d1",
+    "blake2b-384": "0bd7ec1de567d280b075a73b95505b8eb14f515af92b58180b363298f6f17ce8",
+    "muhash": "0bd7ec1de567d280b075a73b95505b8eb14f515af92b58180b363298f6f17ce8"
+  },
+  "source_sha256": {
+    "Cargo.toml": "51d4664b73213f09527f2a906afbdb492afd8e632cd19c0b072f15fe08e18782",
+    "Cargo.lock": "af4e73a26be43ecc91bf01b798fc9641dcc0046f558bb9cffcf290890cc9dd37",
+    "src/bin/io-replay.rs": "23bfc1213c05022a6e97576c5bfc62f70db9f7aa9897c94353abfd8288dd906e",
+    "src/dense/cache.rs": "e919a64890e90edcc55873af849c413ff3c38756eb2bfdc4548340ce53ef2e03",
+    "src/dense/disk.rs": "9265360518d83b32dc7d374858b9b9afb70399110fa223a0d28c4430c9256c44",
+    "src/dense/disk_io.rs": "d587bb9f5a43ca3a87bddbc92ee8180bb563c76b9b2fd7ca8e641712985d4c24",
+    "src/dense.rs": "b7f4ebbc6c52f3c07a23c772b603153dd250ce3ff909db118a522abbf9ed8c18",
+    "src/fixture/io_replay/prepared_probe.rs": "b0bc21dfbdea2ad9bfca57338799b4f8bfa1ae9acd94947eede05cbcc1eeb06b",
+    "src/fixture/io_replay.rs": "c9721ecea32b251f465a9cf8bb592031877299de21782b22d964699e290a2b37",
+    "src/fixture/prepared.rs": "1cf27e8d99afd8301a6b3a632669e86fbbcd3fa86aa223910cfc95d31532ad6d",
+    "src/fixture.rs": "4d892b2103b8c33180b86c088a642a02f0388474537f54f9f005dbbad79e79c8",
+    "src/lib.rs": "fc18c95656fb8025e5a08de87970f1a655ce735b1aebc1bcc47b5c35ad21e4ee",
+    "src/muhash.rs": "7a506d5d0f297ab38a82fb276dfcbe8f25faaa5804b118429525dc0d55b39b6c",
+    "src/parallel_reads.rs": "1baf92b800122da84e4ee0c707b9d5b363ff048bc4168296e6def6c9144c963e",
+    "src/queue/audit.rs": "8eb7631d228e065967db97c18517bf878372fd9174fb4c439a43d8e4dae0fb4c",
+    "src/queue/pattern_preflight.rs": "bc3889f47dff96549783c0d36b303c032a1c70ba88eb3b6d6d137d58ad660ec1",
+    "src/queue/ram.rs": "e004f35c7d193a1458494b7c7eb6eb183c0be777698cc2c0fe3b6adce1b58626",
+    "src/queue/retention.rs": "97990f3e380c11b46c4234bd9fde3633e521c2381d871fba9ded51dc49784191",
+    "src/queue/reuse.rs": "0a41c03c0a4e7f0e5d87c5bd5ebe8204ed18be212712c1218c208ca552b07d53",
+    "src/queue/reuse_engine.rs": "99c78a1200ebdbd0115c95fa5a30ba5490f868b541805a9824fe39e2231611d6",
+    "src/queue/spends.rs": "261f83d9139abd22048627ab2c33df65e9278717155b912f4d25a377c3615de7",
+    "src/queue.rs": "459b07f9c1e938baee5e5f1c88304228123055657181cad198e6c4ac2c019333",
+    "src/ram_fixture.rs": "350962efc70a999284d91798b348fa1e032d55c3c899faabd838beea98b862c7",
+    "src/store/io_stats.rs": "5f83cd6b5bb2a89d029814ab166c8cc39f22e4b65738b85ec821af4ca0067bf4",
+    "src/store.rs": "3319a4f719d84fc6297c2376163483acaeb7c6d5229db04ed1b150702956fcb7",
+    "src/types.rs": "f63e44ce3ebfccdbe20674ee93821b34625f289e3339da595e50a9bf480046ca",
+    "src/workload.rs": "5a4200d13dd626954a9addca43d7a317fb1f8bdedc8b9382e9b5b12a88ff81ab",
+    "benches/ram.rs": "83324f47d81f6a50de3fed7cc6238af960c7f60df11976a235760ba21bb714cc",
+    "benches/support/cpu_clock.rs": "9e5247e06945238bf37a3c1c5146ed480bcfe0d8118178696bed8992cf9ae44e",
+    "benches/support/settings.rs": "b3c44e443568ebcafddf585ef69521007fd42bc27b04dbfdcf0dd38b1112d9d6",
+    "tools/run_resident_ladder.py": "a3f9e69b72280935c6d8c9eb555e05bd0dbf42f7bf94e62327c921cdc70f5046"
+  },
+  "started_utc": "2026-12-09T15:53:12.033317+00:00"
+}

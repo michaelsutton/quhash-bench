@@ -1,0 +1,321 @@
+run,scheme,workers,sample,iterations,mutations,phase,wall_ns
+1,blake2b-256,8,1,3,198596,record hashing,56556000
+1,blake2b-256,8,1,3,198596,FIFO,81209800
+1,blake2b-256,8,1,3,198596,page tree,13645600
+1,blake2b-256,8,1,3,198596,finish and publish,520500
+1,blake2b-256,8,2,3,198596,record hashing,56348900
+1,blake2b-256,8,2,3,198596,FIFO,81032000
+1,blake2b-256,8,2,3,198596,page tree,13409300
+1,blake2b-256,8,2,3,198596,finish and publish,520400
+1,blake2b-256,8,3,3,198596,record hashing,56075400
+1,blake2b-256,8,3,3,198596,FIFO,82683700
+1,blake2b-256,8,3,3,198596,page tree,14087300
+1,blake2b-256,8,3,3,198596,finish and publish,551000
+1,blake2b-256,8,4,3,198596,record hashing,57843300
+1,blake2b-256,8,4,3,198596,FIFO,83921500
+1,blake2b-256,8,4,3,198596,page tree,13687400
+1,blake2b-256,8,4,3,198596,finish and publish,580200
+1,blake2b-256,8,5,3,198596,record hashing,57218400
+1,blake2b-256,8,5,3,198596,FIFO,84313300
+1,blake2b-256,8,5,3,198596,page tree,13509000
+1,blake2b-256,8,5,3,198596,finish and publish,551300
+1,blake2b-256,8,6,3,198596,record hashing,58031700
+1,blake2b-256,8,6,3,198596,FIFO,84130100
+1,blake2b-256,8,6,3,198596,page tree,13573100
+1,blake2b-256,8,6,3,198596,finish and publish,548300
+1,blake2b-256,8,7,3,198596,record hashing,59112300
+1,blake2b-256,8,7,3,198596,FIFO,85035300
+1,blake2b-256,8,7,3,198596,page tree,13660100
+1,blake2b-256,8,7,3,198596,finish and publish,564800
+1,blake2b-256,8,8,3,198596,record hashing,58303100
+1,blake2b-256,8,8,3,198596,FIFO,84992000
+1,blake2b-256,8,8,3,198596,page tree,13822000
+1,blake2b-256,8,8,3,198596,finish and publish,546500
+1,blake2b-256,8,9,3,198596,record hashing,57257700
+1,blake2b-256,8,9,3,198596,FIFO,87265100
+1,blake2b-256,8,9,3,198596,page tree,13963400
+1,blake2b-256,8,9,3,198596,finish and publish,576800
+1,blake2b-256,8,10,3,198596,record hashing,57039800
+1,blake2b-256,8,10,3,198596,FIFO,82649900
+1,blake2b-256,8,10,3,198596,page tree,13778700
+1,blake2b-256,8,10,3,198596,finish and publish,546800
+1,blake2b-384,8,1,3,198596,record hashing,57030000
+1,blake2b-384,8,1,3,198596,FIFO,98780700
+1,blake2b-384,8,1,3,198596,page tree,16587300
+1,blake2b-384,8,1,3,198596,finish and publish,677700
+1,blake2b-384,8,2,3,198596,record hashing,56846000
+1,blake2b-384,8,2,3,198596,FIFO,97298900
+1,blake2b-384,8,2,3,198596,page tree,16654100
+1,blake2b-384,8,2,3,198596,finish and publish,687600
+1,blake2b-384,8,3,3,198596,record hashing,55196800
+1,blake2b-384,8,3,3,198596,FIFO,103396400
+1,blake2b-384,8,3,3,198596,page tree,16991500
+1,blake2b-384,8,3,3,198596,finish and publish,742200
+1,blake2b-384,8,4,3,198596,record hashing,55158400
+1,blake2b-384,8,4,3,198596,FIFO,93251200
+1,blake2b-384,8,4,3,198596,page tree,16211400
+1,blake2b-384,8,4,3,198596,finish and publish,700900
+1,blake2b-384,8,5,3,198596,record hashing,56971100
+1,blake2b-384,8,5,3,198596,FIFO,92815700
+1,blake2b-384,8,5,3,198596,page tree,16672800
+1,blake2b-384,8,5,3,198596,finish and publish,682900
+1,blake2b-384,8,6,3,198596,record hashing,56712900
+1,blake2b-384,8,6,3,198596,FIFO,93587600
+1,blake2b-384,8,6,3,198596,page tree,16818300
+1,blake2b-384,8,6,3,198596,finish and publish,755200
+1,blake2b-384,8,7,3,198596,record hashing,55208700
+1,blake2b-384,8,7,3,198596,FIFO,95518100
+1,blake2b-384,8,7,3,198596,page tree,16752100
+1,blake2b-384,8,7,3,198596,finish and publish,723100
+1,blake2b-384,8,8,3,198596,record hashing,57012100
+1,blake2b-384,8,8,3,198596,FIFO,96667600
+1,blake2b-384,8,8,3,198596,page tree,16939300
+1,blake2b-384,8,8,3,198596,finish and publish,692900
+1,blake2b-384,8,9,3,198596,record hashing,55919500
+1,blake2b-384,8,9,3,198596,FIFO,96325900
+1,blake2b-384,8,9,3,198596,page tree,16771500
+1,blake2b-384,8,9,3,198596,finish and publish,671900
+1,blake2b-384,8,10,3,198596,record hashing,56718700
+1,blake2b-384,8,10,3,198596,FIFO,100030500
+1,blake2b-384,8,10,3,198596,page tree,16801000
+1,blake2b-384,8,10,3,198596,finish and publish,697700
+2,blake2b-384,8,1,3,198596,record hashing,58314000
+2,blake2b-384,8,1,3,198596,FIFO,123796600
+2,blake2b-384,8,1,3,198596,page tree,18648400
+2,blake2b-384,8,1,3,198596,finish and publish,820600
+2,blake2b-384,8,2,3,198596,record hashing,58287600
+2,blake2b-384,8,2,3,198596,FIFO,123482800
+2,blake2b-384,8,2,3,198596,page tree,18748800
+2,blake2b-384,8,2,3,198596,finish and publish,830600
+2,blake2b-384,8,3,3,198596,record hashing,59030900
+2,blake2b-384,8,3,3,198596,FIFO,115456100
+2,blake2b-384,8,3,3,198596,page tree,18822200
+2,blake2b-384,8,3,3,198596,finish and publish,782900
+2,blake2b-384,8,4,3,198596,record hashing,61240400
+2,blake2b-384,8,4,3,198596,FIFO,110225900
+2,blake2b-384,8,4,3,198596,page tree,18139300
+2,blake2b-384,8,4,3,198596,finish and publish,747700
+2,blake2b-384,8,5,3,198596,record hashing,61544000
+2,blake2b-384,8,5,3,198596,FIFO,110711800
+2,blake2b-384,8,5,3,198596,page tree,18091300
+2,blake2b-384,8,5,3,198596,finish and publish,770200
+2,blake2b-384,8,6,3,198596,record hashing,56388300
+2,blake2b-384,8,6,3,198596,FIFO,104128700
+2,blake2b-384,8,6,3,198596,page tree,17259100
+2,blake2b-384,8,6,3,198596,finish and publish,738400
+2,blake2b-384,8,7,3,198596,record hashing,55513700
+2,blake2b-384,8,7,3,198596,FIFO,93180200
+2,blake2b-384,8,7,3,198596,page tree,16847300
+2,blake2b-384,8,7,3,198596,finish and publish,670400
+2,blake2b-384,8,8,3,198596,record hashing,55624400
+2,blake2b-384,8,8,3,198596,FIFO,93945700
+2,blake2b-384,8,8,3,198596,page tree,16676300
+2,blake2b-384,8,8,3,198596,finish and publish,668200
+2,blake2b-384,8,9,3,198596,record hashing,55555700
+2,blake2b-384,8,9,3,198596,FIFO,91610000
+2,blake2b-384,8,9,3,198596,page tree,16362600
+2,blake2b-384,8,9,3,198596,finish and publish,663900
+2,blake2b-384,8,10,3,198596,record hashing,55796800
+2,blake2b-384,8,10,3,198596,FIFO,95123200
+2,blake2b-384,8,10,3,198596,page tree,16865600
+2,blake2b-384,8,10,3,198596,finish and publish,668700
+2,blake2b-256,8,1,3,198596,record hashing,56768800
+2,blake2b-256,8,1,3,198596,FIFO,81348000
+2,blake2b-256,8,1,3,198596,page tree,13497500
+2,blake2b-256,8,1,3,198596,finish and publish,540600
+2,blake2b-256,8,2,3,198596,record hashing,58331800
+2,blake2b-256,8,2,3,198596,FIFO,81354700
+2,blake2b-256,8,2,3,198596,page tree,13734000
+2,blake2b-256,8,2,3,198596,finish and publish,560400
+2,blake2b-256,8,3,3,198596,record hashing,57645900
+2,blake2b-256,8,3,3,198596,FIFO,81457200
+2,blake2b-256,8,3,3,198596,page tree,13386500
+2,blake2b-256,8,3,3,198596,finish and publish,531200
+2,blake2b-256,8,4,3,198596,record hashing,57373600
+2,blake2b-256,8,4,3,198596,FIFO,82133400
+2,blake2b-256,8,4,3,198596,page tree,13752900
+2,blake2b-256,8,4,3,198596,finish and publish,538400
+2,blake2b-256,8,5,3,198596,record hashing,56686700
+2,blake2b-256,8,5,3,198596,FIFO,82643700
+2,blake2b-256,8,5,3,198596,page tree,13803000
+2,blake2b-256,8,5,3,198596,finish and publish,550400
+2,blake2b-256,8,6,3,198596,record hashing,57436000
+2,blake2b-256,8,6,3,198596,FIFO,84042200
+2,blake2b-256,8,6,3,198596,page tree,13609500
+2,blake2b-256,8,6,3,198596,finish and publish,539900
+2,blake2b-256,8,7,3,198596,record hashing,56388500
+2,blake2b-256,8,7,3,198596,FIFO,84155300
+2,blake2b-256,8,7,3,198596,page tree,13686700
+2,blake2b-256,8,7,3,198596,finish and publish,550900
+2,blake2b-256,8,8,3,198596,record hashing,56693100
+2,blake2b-256,8,8,3,198596,FIFO,83912800
+2,blake2b-256,8,8,3,198596,page tree,13596900
+2,blake2b-256,8,8,3,198596,finish and publish,546300
+2,blake2b-256,8,9,3,198596,record hashing,57202300
+2,blake2b-256,8,9,3,198596,FIFO,84713200
+2,blake2b-256,8,9,3,198596,page tree,13783000
+2,blake2b-256,8,9,3,198596,finish and publish,560900
+2,blake2b-256,8,10,3,198596,record hashing,56747000
+2,blake2b-256,8,10,3,198596,FIFO,83296700
+2,blake2b-256,8,10,3,198596,page tree,13451700
+2,blake2b-256,8,10,3,198596,finish and publish,546500
+3,blake2b-256,8,1,3,198596,record hashing,57882800
+3,blake2b-256,8,1,3,198596,FIFO,82470000
+3,blake2b-256,8,1,3,198596,page tree,13427200
+3,blake2b-256,8,1,3,198596,finish and publish,573600
+3,blake2b-256,8,2,3,198596,record hashing,56772100
+3,blake2b-256,8,2,3,198596,FIFO,86450600
+3,blake2b-256,8,2,3,198596,page tree,13485300
+3,blake2b-256,8,2,3,198596,finish and publish,598300
+3,blake2b-256,8,3,3,198596,record hashing,55707000
+3,blake2b-256,8,3,3,198596,FIFO,82254000
+3,blake2b-256,8,3,3,198596,page tree,13735400
+3,blake2b-256,8,3,3,198596,finish and publish,527900
+3,blake2b-256,8,4,3,198596,record hashing,56910100
+3,blake2b-256,8,4,3,198596,FIFO,84565400
+3,blake2b-256,8,4,3,198596,page tree,14140300
+3,blake2b-256,8,4,3,198596,finish and publish,865600
+3,blake2b-256,8,5,3,198596,record hashing,56504100
+3,blake2b-256,8,5,3,198596,FIFO,81776300
+3,blake2b-256,8,5,3,198596,page tree,13431700
+3,blake2b-256,8,5,3,198596,finish and publish,540200
+3,blake2b-256,8,6,3,198596,record hashing,56330800
+3,blake2b-256,8,6,3,198596,FIFO,83217900
+3,blake2b-256,8,6,3,198596,page tree,13786900
+3,blake2b-256,8,6,3,198596,finish and publish,559100
+3,blake2b-256,8,7,3,198596,record hashing,56615200
+3,blake2b-256,8,7,3,198596,FIFO,83861000
+3,blake2b-256,8,7,3,198596,page tree,13646100
+3,blake2b-256,8,7,3,198596,finish and publish,559300
+3,blake2b-256,8,8,3,198596,record hashing,57192500
+3,blake2b-256,8,8,3,198596,FIFO,82448200
+3,blake2b-256,8,8,3,198596,page tree,13563900
+3,blake2b-256,8,8,3,198596,finish and publish,541300
+3,blake2b-256,8,9,3,198596,record hashing,56346600
+3,blake2b-256,8,9,3,198596,FIFO,83415800
+3,blake2b-256,8,9,3,198596,page tree,13693600
+3,blake2b-256,8,9,3,198596,finish and publish,561700
+3,blake2b-256,8,10,3,198596,record hashing,56731800
+3,blake2b-256,8,10,3,198596,FIFO,86887900
+3,blake2b-256,8,10,3,198596,page tree,14024600
+3,blake2b-256,8,10,3,198596,finish and publish,570300
+3,blake2b-384,8,1,3,198596,record hashing,56029000
+3,blake2b-384,8,1,3,198596,FIFO,100274500
+3,blake2b-384,8,1,3,198596,page tree,16858300
+3,blake2b-384,8,1,3,198596,finish and publish,667500
+3,blake2b-384,8,2,3,198596,record hashing,55990300
+3,blake2b-384,8,2,3,198596,FIFO,98912700
+3,blake2b-384,8,2,3,198596,page tree,16856900
+3,blake2b-384,8,2,3,198596,finish and publish,664000
+3,blake2b-384,8,3,3,198596,record hashing,56628500
+3,blake2b-384,8,3,3,198596,FIFO,96778700
+3,blake2b-384,8,3,3,198596,page tree,16784500
+3,blake2b-384,8,3,3,198596,finish and publish,672800
+3,blake2b-384,8,4,3,198596,record hashing,55502800
+3,blake2b-384,8,4,3,198596,FIFO,98673300
+3,blake2b-384,8,4,3,198596,page tree,16873300
+3,blake2b-384,8,4,3,198596,finish and publish,687700
+3,blake2b-384,8,5,3,198596,record hashing,54648600
+3,blake2b-384,8,5,3,198596,FIFO,91562300
+3,blake2b-384,8,5,3,198596,page tree,16473100
+3,blake2b-384,8,5,3,198596,finish and publish,643900
+3,blake2b-384,8,6,3,198596,record hashing,54519100
+3,blake2b-384,8,6,3,198596,FIFO,94255200
+3,blake2b-384,8,6,3,198596,page tree,16598100
+3,blake2b-384,8,6,3,198596,finish and publish,714600
+3,blake2b-384,8,7,3,198596,record hashing,54209600
+3,blake2b-384,8,7,3,198596,FIFO,93876300
+3,blake2b-384,8,7,3,198596,page tree,16742000
+3,blake2b-384,8,7,3,198596,finish and publish,641100
+3,blake2b-384,8,8,3,198596,record hashing,57254100
+3,blake2b-384,8,8,3,198596,FIFO,97579100
+3,blake2b-384,8,8,3,198596,page tree,16716200
+3,blake2b-384,8,8,3,198596,finish and publish,646000
+3,blake2b-384,8,9,3,198596,record hashing,56133900
+3,blake2b-384,8,9,3,198596,FIFO,96166600
+3,blake2b-384,8,9,3,198596,page tree,16792500
+3,blake2b-384,8,9,3,198596,finish and publish,644900
+3,blake2b-384,8,10,3,198596,record hashing,55827700
+3,blake2b-384,8,10,3,198596,FIFO,98324800
+3,blake2b-384,8,10,3,198596,page tree,16978600
+3,blake2b-384,8,10,3,198596,finish and publish,660100
+4,blake2b-384,8,1,3,198596,record hashing,56032800
+4,blake2b-384,8,1,3,198596,FIFO,107746400
+4,blake2b-384,8,1,3,198596,page tree,17260000
+4,blake2b-384,8,1,3,198596,finish and publish,692400
+4,blake2b-384,8,2,3,198596,record hashing,58831600
+4,blake2b-384,8,2,3,198596,FIFO,97547700
+4,blake2b-384,8,2,3,198596,page tree,16753800
+4,blake2b-384,8,2,3,198596,finish and publish,693900
+4,blake2b-384,8,3,3,198596,record hashing,58558000
+4,blake2b-384,8,3,3,198596,FIFO,114958600
+4,blake2b-384,8,3,3,198596,page tree,17836800
+4,blake2b-384,8,3,3,198596,finish and publish,742700
+4,blake2b-384,8,4,3,198596,record hashing,57309700
+4,blake2b-384,8,4,3,198596,FIFO,110080400
+4,blake2b-384,8,4,3,198596,page tree,17575800
+4,blake2b-384,8,4,3,198596,finish and publish,749200
+4,blake2b-384,8,5,3,198596,record hashing,57539100
+4,blake2b-384,8,5,3,198596,FIFO,99581900
+4,blake2b-384,8,5,3,198596,page tree,17116200
+4,blake2b-384,8,5,3,198596,finish and publish,670000
+4,blake2b-384,8,6,3,198596,record hashing,58507300
+4,blake2b-384,8,6,3,198596,FIFO,97435500
+4,blake2b-384,8,6,3,198596,page tree,16705600
+4,blake2b-384,8,6,3,198596,finish and publish,705900
+4,blake2b-384,8,7,3,198596,record hashing,55233300
+4,blake2b-384,8,7,3,198596,FIFO,100156900
+4,blake2b-384,8,7,3,198596,page tree,16706400
+4,blake2b-384,8,7,3,198596,finish and publish,680800
+4,blake2b-384,8,8,3,198596,record hashing,55601100
+4,blake2b-384,8,8,3,198596,FIFO,93527100
+4,blake2b-384,8,8,3,198596,page tree,16364100
+4,blake2b-384,8,8,3,198596,finish and publish,632800
+4,blake2b-384,8,9,3,198596,record hashing,54714600
+4,blake2b-384,8,9,3,198596,FIFO,94856600
+4,blake2b-384,8,9,3,198596,page tree,17677100
+4,blake2b-384,8,9,3,198596,finish and publish,645100
+4,blake2b-384,8,10,3,198596,record hashing,58390700
+4,blake2b-384,8,10,3,198596,FIFO,101464000
+4,blake2b-384,8,10,3,198596,page tree,18361600
+4,blake2b-384,8,10,3,198596,finish and publish,677700
+4,blake2b-256,8,1,3,198596,record hashing,57355000
+4,blake2b-256,8,1,3,198596,FIFO,84360500
+4,blake2b-256,8,1,3,198596,page tree,13506100
+4,blake2b-256,8,1,3,198596,finish and publish,583900
+4,blake2b-256,8,2,3,198596,record hashing,56303200
+4,blake2b-256,8,2,3,198596,FIFO,87260300
+4,blake2b-256,8,2,3,198596,page tree,13720800
+4,blake2b-256,8,2,3,198596,finish and publish,572100
+4,blake2b-256,8,3,3,198596,record hashing,57076800
+4,blake2b-256,8,3,3,198596,FIFO,82397900
+4,blake2b-256,8,3,3,198596,page tree,13800900
+4,blake2b-256,8,3,3,198596,finish and publish,545400
+4,blake2b-256,8,4,3,198596,record hashing,58002300
+4,blake2b-256,8,4,3,198596,FIFO,83992200
+4,blake2b-256,8,4,3,198596,page tree,13435800
+4,blake2b-256,8,4,3,198596,finish and publish,580100
+4,blake2b-256,8,5,3,198596,record hashing,58044300
+4,blake2b-256,8,5,3,198596,FIFO,85019200
+4,blake2b-256,8,5,3,198596,page tree,13487700
+4,blake2b-256,8,5,3,198596,finish and publish,578400
+4,blake2b-256,8,6,3,198596,record hashing,57848200
+4,blake2b-256,8,6,3,198596,FIFO,84727400
+4,blake2b-256,8,6,3,198596,page tree,13517500
+4,blake2b-256,8,6,3,198596,finish and publish,561900
+4,blake2b-256,8,7,3,198596,record hashing,57140200
+4,blake2b-256,8,7,3,198596,FIFO,84446900
+4,blake2b-256,8,7,3,198596,page tree,13525000
+4,blake2b-256,8,7,3,198596,finish and publish,554100
+4,blake2b-256,8,8,3,198596,record hashing,58322700
+4,blake2b-256,8,8,3,198596,FIFO,84047900
+4,blake2b-256,8,8,3,198596,page tree,13554900
+4,blake2b-256,8,8,3,198596,finish and publish,567800
+4,blake2b-256,8,9,3,198596,record hashing,56376000
+4,blake2b-256,8,9,3,198596,FIFO,89639000
+4,blake2b-256,8,9,3,198596,page tree,13655000
+4,blake2b-256,8,9,3,198596,finish and publish,614800
+4,blake2b-256,8,10,3,198596,record hashing,56605900
+4,blake2b-256,8,10,3,198596,FIFO,82982000
+4,blake2b-256,8,10,3,198596,page tree,13437100
+4,blake2b-256,8,10,3,198596,finish and publish,581000

@@ -1,0 +1,61 @@
+{
+  "clock": "GetProcessTimes (user + kernel)",
+  "clock_units_ns": 100,
+  "db_threads": 8,
+  "profile": "simpa-1s",
+  "samples": [
+    {
+      "cpu_ns": 1890625000,
+      "iters": 1,
+      "wall_ns": 708933500
+    },
+    {
+      "cpu_ns": 1937500000,
+      "iters": 1,
+      "wall_ns": 708104600
+    },
+    {
+      "cpu_ns": 2156250000,
+      "iters": 1,
+      "wall_ns": 726822500
+    },
+    {
+      "cpu_ns": 2218750000,
+      "iters": 1,
+      "wall_ns": 704967400
+    },
+    {
+      "cpu_ns": 2203125000,
+      "iters": 1,
+      "wall_ns": 708329900
+    },
+    {
+      "cpu_ns": 2187500000,
+      "iters": 1,
+      "wall_ns": 708222000
+    },
+    {
+      "cpu_ns": 2328125000,
+      "iters": 1,
+      "wall_ns": 714179800
+    },
+    {
+      "cpu_ns": 1890625000,
+      "iters": 1,
+      "wall_ns": 721427600
+    },
+    {
+      "cpu_ns": 2187500000,
+      "iters": 1,
+      "wall_ns": 717924600
+    },
+    {
+      "cpu_ns": 2062500000,
+      "iters": 1,
+      "wall_ns": 719891800
+    }
+  ],
+  "scheme": "page-merge",
+  "scope": "full",
+  "workers": 8
+}

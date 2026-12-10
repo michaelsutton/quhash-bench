@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "workload": {
+    "warmup_live": 52211410,
+    "final_live": 52383170,
+    "state_fingerprint": "efec39394ac89d57e78799c8c6c1c238a5f561a46f84ef9cd01ef6355d8c4ce4",
+    "workload_fingerprint": "264e45cecb264fa70dc3bbc26037516ccfe6a458f72c838b374e8fc15d892974",
+    "adds": 4057800,
+    "removes": 3886040
+  },
+  "roots": {
+    "dense-32-leaf-cache": [
+      "047d2a9594f3d14d3bc88dc8edba382634cb9ed51c63a4a6c3a3438c88b6dd56",
+      "408d1a72f4b32f9522b8ee4317a7669a032bceb4836588f5028e595fabb57d6e"
+    ],
+    "page-merge": [
+      "0fc0704aa42d27a7000a700e86d117f7d71d5e9252012a2af8b691552c565f3e",
+      "282d3435d684c7d5dddbadfde5b35fdc3b927e30d0ba55191fcf06d6484c884a"
+    ],
+    "page-merge-reuse75": [
+      "0fc0704aa42d27a7000a700e86d117f7d71d5e9252012a2af8b691552c565f3e",
+      "282d3435d684c7d5dddbadfde5b35fdc3b927e30d0ba55191fcf06d6484c884a"
+    ],
+    "page-merge-adaptive": [
+      "bd975105a54931f0c4b53807a84787468be28fa3559a431810c7baedee5151fe",
+      "49d0230c97603a92f787aaf311225b66fdba91d4617662ac82337bec272f6007"
+    ],
+    "page-merge-adaptive-reuse75": [
+      "bd975105a54931f0c4b53807a84787468be28fa3559a431810c7baedee5151fe",
+      "49d0230c97603a92f787aaf311225b66fdba91d4617662ac82337bec272f6007"
+    ],
+    "store": [
+      "",
+      ""
+    ],
+    "muhash": [
+      "2a014aa22f41dd058f35718af1d76857d24311d8b90ac5771f277ff17df01038",
+      "512aef713ebbedb4bdd64b5479d930454f0f55500f65a5493271152e010f6a33"
+    ]
+  },
+  "cases": [
+    {
+      "id": "r01-lowio-dense-32-leaf-cache",
+      "repeat": 1,
+      "scheme": "dense-32-leaf-cache",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 3407872,
+            "read_ops": 0,
+            "write_ops": 48
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 0,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 1485,
+            "rocksdb.block.cache.data.miss": 358,
+            "rocksdb.block.cache.filter.miss": 187,
+            "rocksdb.block.cache.index.miss": 180,
+            "rocksdb.bloom.filter.full.positive": 4134,
+            "rocksdb.bloom.filter.full.true.positive": 4134,
+            "rocksdb.bloom.filter.useful": 4740,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 0,
+            "rocksdb.last.level.read.bytes": 273455,
+            "rocksdb.last.level.read.count": 47,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 5186893,
+            "rocksdb.non.last.level.read.count": 627,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 157202990,
+            "rocksdb.wal.synced": 0
+          },
+          "device_interval_ns": 4551471817,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 428.9955487522407,
+            "read_ops": 0.0,
+            "write_ops": 0.006042417772764809
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 8192,
+            "write_bytes": 215339008,
+            "read_ops": 2,
+            "write_ops": 1669
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 0,
+            "rocksdb.block.cache.filter.miss": 1072,
+            "rocksdb.block.cache.index.miss": 1072,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 57789715,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 2686847,
+            "rocksdb.non.last.level.read.count": 7,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 373398254,
+          "device_per_1k_mutations": {
+            "read_bytes": 1.031239299885194,
+            "write_bytes": 27107.671856432153,
+            "read_ops": 0.0002517674071985337,
+            "write_ops": 0.21009990130717637
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 8192,
+            "write_bytes": 218746880,
+            "read_ops": 2,
+            "write_ops": 1717
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 1485,
+            "rocksdb.block.cache.data.miss": 358,
+            "rocksdb.block.cache.filter.miss": 1259,
+            "rocksdb.block.cache.index.miss": 1252,
+            "rocksdb.bloom.filter.full.positive": 4134,
+            "rocksdb.bloom.filter.full.true.positive": 4134,
+            "rocksdb.bloom.filter.useful": 4740,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 57789715,
+            "rocksdb.last.level.read.bytes": 273455,
+            "rocksdb.last.level.read.count": 47,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 7873740,
+            "rocksdb.non.last.level.read.count": 634,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 157202990,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 4924870071,
+          "device_per_1k_mutations": {
+            "read_bytes": 1.031239299885194,
+            "write_bytes": 27536.667405184395,
+            "read_ops": 0.0002517674071985337,
+            "write_ops": 0.2161423190799412
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-page-merge",
+      "repeat": 1,
+      "scheme": "page-merge",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 61440,
+            "write_bytes": 3523334144,
+            "read_ops": 15,
+            "write_ops": 27057
+          },
+          "engine": {
+            "compaction_jobs": 2,
+            "flush_jobs": 6,
+            "rocksdb.blobdb.blob.file.bytes.read": 1166137449,
+            "rocksdb.blobdb.blob.file.bytes.written": 999048356,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 372974,
+            "rocksdb.block.cache.data.miss": 3847755,
+            "rocksdb.block.cache.filter.miss": 13366281,
+            "rocksdb.block.cache.index.miss": 3103381,
+            "rocksdb.bloom.filter.full.positive": 4226846,
+            "rocksdb.bloom.filter.full.true.positive": 4181407,
+            "rocksdb.bloom.filter.useful": 57498236,
+            "rocksdb.compact.read.bytes": 1313631773,
+            "rocksdb.compact.write.bytes": 676765315,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 1417826367,
+            "rocksdb.last.level.read.bytes": 79844540511,
+            "rocksdb.last.level.read.count": 15030886,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 15076043753,
+            "rocksdb.non.last.level.read.count": 5415558,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 1628505805,
+            "rocksdb.wal.synced": 6
+          },
+          "device_interval_ns": 38547435402,
+          "device_per_1k_mutations": {
+            "read_bytes": 7.7342947491389555,
+            "write_bytes": 443530.3510644726,
+            "read_ops": 0.0018882555539890028,
+            "write_ops": 3.4060353682853632
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 40960,
+            "write_bytes": 2069008384,
+            "read_ops": 10,
+            "write_ops": 15840
+          },
+          "engine": {
+            "compaction_jobs": 2,
+            "flush_jobs": 2,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 182883266,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 130211,
+            "rocksdb.block.cache.filter.miss": 23787,
+            "rocksdb.block.cache.index.miss": 48056,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 1615162566,
+            "rocksdb.compact.write.bytes": 1576558532,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 251592072,
+            "rocksdb.last.level.read.bytes": 298885273,
+            "rocksdb.last.level.read.count": 29649,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1346577006,
+            "rocksdb.non.last.level.read.count": 108613,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 3
+          },
+          "device_interval_ns": 4419343641,
+          "device_per_1k_mutations": {
+            "read_bytes": 5.15619649942597,
+            "write_bytes": 260454.4381558541,
+            "read_ops": 0.0012588370359926685,
+            "write_ops": 1.9939978650123868
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 102400,
+            "write_bytes": 5592342528,
+            "read_ops": 25,
+            "write_ops": 42897
+          },
+          "engine": {
+            "compaction_jobs": 4,
+            "flush_jobs": 8,
+            "rocksdb.blobdb.blob.file.bytes.read": 1166137449,
+            "rocksdb.blobdb.blob.file.bytes.written": 1181931622,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 372974,
+            "rocksdb.block.cache.data.miss": 3977966,
+            "rocksdb.block.cache.filter.miss": 13390068,
+            "rocksdb.block.cache.index.miss": 3151437,
+            "rocksdb.bloom.filter.full.positive": 4226846,
+            "rocksdb.bloom.filter.full.true.positive": 4181407,
+            "rocksdb.bloom.filter.useful": 57498236,
+            "rocksdb.compact.read.bytes": 2928794339,
+            "rocksdb.compact.write.bytes": 2253323847,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 1669418439,
+            "rocksdb.last.level.read.bytes": 80143425784,
+            "rocksdb.last.level.read.count": 15060535,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 16422620759,
+            "rocksdb.non.last.level.read.count": 5524171,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 1628505805,
+            "rocksdb.wal.synced": 9
+          },
+          "device_interval_ns": 42966779043,
+          "device_per_1k_mutations": {
+            "read_bytes": 12.890491248564926,
+            "write_bytes": 703984.7892203267,
+            "read_ops": 0.0031470925899816714,
+            "write_ops": 5.4000332332977505
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-page-merge-reuse75",
+      "repeat": 1,
+      "scheme": "page-merge-reuse75",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 411582464,
+            "write_bytes": 2358194176,
+            "read_ops": 99467,
+            "write_ops": 18280
+          },
+          "engine": {
+            "compaction_jobs": 1,
+            "flush_jobs": 4,
+            "rocksdb.blobdb.blob.file.bytes.read": 1182311750,
+            "rocksdb.blobdb.blob.file.bytes.written": 392960940,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 1103549,
+            "rocksdb.block.cache.data.miss": 3857279,
+            "rocksdb.block.cache.filter.miss": 13487267,
+            "rocksdb.block.cache.index.miss": 3117718,
+            "rocksdb.bloom.filter.full.positive": 4970339,
+            "rocksdb.bloom.filter.full.true.positive": 4923830,
+            "rocksdb.bloom.filter.useful": 58825804,
+            "rocksdb.compact.read.bytes": 1272712461,
+            "rocksdb.compact.write.bytes": 635897220,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 825209138,
+            "rocksdb.last.level.read.bytes": 80214812754,
+            "rocksdb.last.level.read.count": 15141051,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 15187838391,
+            "rocksdb.non.last.level.read.count": 5462413,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 907851837,
+            "rocksdb.wal.synced": 4
+          },
+          "device_interval_ns": 43140869500,
+          "device_per_1k_mutations": {
+            "read_bytes": 51811.52490483192,
+            "write_bytes": 296858.21668110136,
+            "read_ops": 12.521274345908276,
+            "write_ops": 2.301154101794598
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 24576,
+            "write_bytes": 1837428736,
+            "read_ops": 6,
+            "write_ops": 14095
+          },
+          "engine": {
+            "compaction_jobs": 3,
+            "flush_jobs": 2,
+            "rocksdb.blobdb.blob.file.bytes.read": 441646181,
+            "rocksdb.blobdb.blob.file.bytes.written": 460049558,
+            "rocksdb.blobdb.gc.bytes.relocated": 435975184,
+            "rocksdb.blobdb.gc.num.keys.relocated": 138317,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 113595,
+            "rocksdb.block.cache.filter.miss": 22680,
+            "rocksdb.block.cache.index.miss": 44064,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 1720553735,
+            "rocksdb.compact.write.bytes": 1699387937,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 84250240,
+            "rocksdb.last.level.read.bytes": 106041473,
+            "rocksdb.last.level.read.count": 12837,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1642179429,
+            "rocksdb.non.last.level.read.count": 242376,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 3
+          },
+          "device_interval_ns": 4894042349,
+          "device_per_1k_mutations": {
+            "read_bytes": 3.0937178996555823,
+            "write_bytes": 231302.33438739955,
+            "read_ops": 0.0007553022215956011,
+            "write_ops": 1.7743308022316664
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 411607040,
+            "write_bytes": 4195622912,
+            "read_ops": 99473,
+            "write_ops": 32375
+          },
+          "engine": {
+            "compaction_jobs": 4,
+            "flush_jobs": 6,
+            "rocksdb.blobdb.blob.file.bytes.read": 1623957931,
+            "rocksdb.blobdb.blob.file.bytes.written": 853010498,
+            "rocksdb.blobdb.gc.bytes.relocated": 435975184,
+            "rocksdb.blobdb.gc.num.keys.relocated": 138317,
+            "rocksdb.block.cache.data.hit": 1103549,
+            "rocksdb.block.cache.data.miss": 3970874,
+            "rocksdb.block.cache.filter.miss": 13509947,
+            "rocksdb.block.cache.index.miss": 3161782,
+            "rocksdb.bloom.filter.full.positive": 4970339,
+            "rocksdb.bloom.filter.full.true.positive": 4923830,
+            "rocksdb.bloom.filter.useful": 58825804,
+            "rocksdb.compact.read.bytes": 2993266196,
+            "rocksdb.compact.write.bytes": 2335285157,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 909459378,
+            "rocksdb.last.level.read.bytes": 80320854227,
+            "rocksdb.last.level.read.count": 15153888,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 16830017820,
+            "rocksdb.non.last.level.read.count": 5704789,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 907851837,
+            "rocksdb.wal.synced": 7
+          },
+          "device_interval_ns": 48034911849,
+          "device_per_1k_mutations": {
+            "read_bytes": 51814.61862273158,
+            "write_bytes": 528160.5510685008,
+            "read_ops": 12.522029648129871,
+            "write_ops": 4.075484904026264
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-page-merge-adaptive",
+      "repeat": 1,
+      "scheme": "page-merge-adaptive",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 618496,
+            "write_bytes": 3591409664,
+            "read_ops": 21,
+            "write_ops": 27636
+          },
+          "engine": {
+            "compaction_jobs": 2,
+            "flush_jobs": 6,
+            "rocksdb.blobdb.blob.file.bytes.read": 1122511362,
+            "rocksdb.blobdb.blob.file.bytes.written": 989396020,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 363562,
+            "rocksdb.block.cache.data.miss": 4599502,
+            "rocksdb.block.cache.filter.miss": 11529769,
+            "rocksdb.block.cache.index.miss": 3579528,
+            "rocksdb.bloom.filter.full.positive": 5029316,
+            "rocksdb.bloom.filter.full.true.positive": 4995027,
+            "rocksdb.bloom.filter.useful": 43044098,
+            "rocksdb.compact.read.bytes": 1299168524,
+            "rocksdb.compact.write.bytes": 694354229,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 1410608846,
+            "rocksdb.last.level.read.bytes": 90224681240,
+            "rocksdb.last.level.read.count": 15902829,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 11147326605,
+            "rocksdb.non.last.level.read.count": 3815880,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 1546111426,
+            "rocksdb.wal.synced": 6
+          },
+          "device_interval_ns": 41375693814,
+          "device_per_1k_mutations": {
+            "read_bytes": 77.85856714133214,
+            "write_bytes": 452099.94964651857,
+            "read_ops": 0.002643557775584604,
+            "write_ops": 3.4789220326693386
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 12288,
+            "write_bytes": 272510976,
+            "read_ops": 3,
+            "write_ops": 2103
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 2,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 66223574,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 1,
+            "rocksdb.block.cache.filter.miss": 1715,
+            "rocksdb.block.cache.index.miss": 1733,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 181271970,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 4158634,
+            "rocksdb.non.last.level.read.count": 33,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 3
+          },
+          "device_interval_ns": 777337257,
+          "device_per_1k_mutations": {
+            "read_bytes": 1.5468589498277912,
+            "write_bytes": 34304.69093033092,
+            "read_ops": 0.0003776511107978006,
+            "write_ops": 0.2647334286692582
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 630784,
+            "write_bytes": 3863920640,
+            "read_ops": 24,
+            "write_ops": 29739
+          },
+          "engine": {
+            "compaction_jobs": 2,
+            "flush_jobs": 8,
+            "rocksdb.blobdb.blob.file.bytes.read": 1122511362,
+            "rocksdb.blobdb.blob.file.bytes.written": 1055619594,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 363562,
+            "rocksdb.block.cache.data.miss": 4599503,
+            "rocksdb.block.cache.filter.miss": 11531484,
+            "rocksdb.block.cache.index.miss": 3581261,
+            "rocksdb.bloom.filter.full.positive": 5029316,
+            "rocksdb.bloom.filter.full.true.positive": 4995027,
+            "rocksdb.bloom.filter.useful": 43044098,
+            "rocksdb.compact.read.bytes": 1299168524,
+            "rocksdb.compact.write.bytes": 694354229,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 1591880816,
+            "rocksdb.last.level.read.bytes": 90224681240,
+            "rocksdb.last.level.read.count": 15902829,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 11151485239,
+            "rocksdb.non.last.level.read.count": 3815913,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 1546111426,
+            "rocksdb.wal.synced": 9
+          },
+          "device_interval_ns": 42153031071,
+          "device_per_1k_mutations": {
+            "read_bytes": 79.40542609115994,
+            "write_bytes": 486404.64057684946,
+            "read_ops": 0.0030212088863824046,
+            "write_ops": 3.743655461338597
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-page-merge-adaptive-reuse75",
+      "repeat": 1,
+      "scheme": "page-merge-adaptive-reuse75",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 45502464,
+            "write_bytes": 2424446976,
+            "read_ops": 11033,
+            "write_ops": 18703
+          },
+          "engine": {
+            "compaction_jobs": 1,
+            "flush_jobs": 4,
+            "rocksdb.blobdb.blob.file.bytes.read": 1133518427,
+            "rocksdb.blobdb.blob.file.bytes.written": 397501426,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 1068422,
+            "rocksdb.block.cache.data.miss": 4605571,
+            "rocksdb.block.cache.filter.miss": 11648745,
+            "rocksdb.block.cache.index.miss": 3598842,
+            "rocksdb.bloom.filter.full.positive": 5743836,
+            "rocksdb.bloom.filter.full.true.positive": 5709268,
+            "rocksdb.bloom.filter.useful": 43551386,
+            "rocksdb.compact.read.bytes": 1255380133,
+            "rocksdb.compact.write.bytes": 650965886,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 828619904,
+            "rocksdb.last.level.read.bytes": 90550422891,
+            "rocksdb.last.level.read.count": 16001586,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 11280732345,
+            "rocksdb.non.last.level.read.count": 3867372,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 945980133,
+            "rocksdb.wal.synced": 4
+          },
+          "device_interval_ns": 43890362626,
+          "device_per_1k_mutations": {
+            "read_bytes": 5728.018691212311,
+            "write_bytes": 305198.3645189228,
+            "read_ops": 1.3888749018107112,
+            "write_ops": 2.354402908417088
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 160870400,
+            "read_ops": 0,
+            "write_ops": 1251
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 2,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 14276681,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 1,
+            "rocksdb.block.cache.filter.miss": 1713,
+            "rocksdb.block.cache.index.miss": 1725,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 129025456,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 4149093,
+            "rocksdb.non.last.level.read.count": 27,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 3
+          },
+          "device_interval_ns": 710150086,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 20250.9617514955,
+            "read_ops": 0.0,
+            "write_ops": 0.15748051320268283
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 45502464,
+            "write_bytes": 2585317376,
+            "read_ops": 11033,
+            "write_ops": 19954
+          },
+          "engine": {
+            "compaction_jobs": 1,
+            "flush_jobs": 6,
+            "rocksdb.blobdb.blob.file.bytes.read": 1133518427,
+            "rocksdb.blobdb.blob.file.bytes.written": 411778107,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 1068422,
+            "rocksdb.block.cache.data.miss": 4605572,
+            "rocksdb.block.cache.filter.miss": 11650458,
+            "rocksdb.block.cache.index.miss": 3600567,
+            "rocksdb.bloom.filter.full.positive": 5743836,
+            "rocksdb.bloom.filter.full.true.positive": 5709268,
+            "rocksdb.bloom.filter.useful": 43551386,
+            "rocksdb.compact.read.bytes": 1255380133,
+            "rocksdb.compact.write.bytes": 650965886,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 957645360,
+            "rocksdb.last.level.read.bytes": 90550422891,
+            "rocksdb.last.level.read.count": 16001586,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 11284881438,
+            "rocksdb.non.last.level.read.count": 3867399,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 945980133,
+            "rocksdb.wal.synced": 7
+          },
+          "device_interval_ns": 44600512712,
+          "device_per_1k_mutations": {
+            "read_bytes": 5728.018691212311,
+            "write_bytes": 325449.32627041836,
+            "read_ops": 1.3888749018107112,
+            "write_ops": 2.5118834216197707
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-store",
+      "repeat": 1,
+      "scheme": "store",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "read_ops": 0,
+            "write_ops": 0
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 0,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 33,
+            "rocksdb.block.cache.data.miss": 83,
+            "rocksdb.block.cache.filter.miss": 27,
+            "rocksdb.block.cache.index.miss": 30,
+            "rocksdb.bloom.filter.full.positive": 116,
+            "rocksdb.bloom.filter.full.true.positive": 116,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 0,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1176387,
+            "rocksdb.non.last.level.read.count": 140,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 65674440,
+            "rocksdb.wal.synced": 0
+          },
+          "device_interval_ns": 2742905619,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 0.0,
+            "read_ops": 0.0,
+            "write_ops": 0.0
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 91381760,
+            "read_ops": 0,
+            "write_ops": 723
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 0,
+            "rocksdb.block.cache.filter.miss": 468,
+            "rocksdb.block.cache.index.miss": 468,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 25491753,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1164065,
+            "rocksdb.non.last.level.read.count": 7,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 202297415,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 11503.47439021934,
+            "read_ops": 0.0,
+            "write_ops": 0.09101391770226994
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 91381760,
+            "read_ops": 0,
+            "write_ops": 723
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 33,
+            "rocksdb.block.cache.data.miss": 83,
+            "rocksdb.block.cache.filter.miss": 495,
+            "rocksdb.block.cache.index.miss": 498,
+            "rocksdb.bloom.filter.full.positive": 116,
+            "rocksdb.bloom.filter.full.true.positive": 116,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 25491753,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 2340452,
+            "rocksdb.non.last.level.read.count": 147,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 65674440,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 2945203034,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 11503.47439021934,
+            "read_ops": 0.0,
+            "write_ops": 0.09101391770226994
+          }
+        }
+      }
+    },
+    {
+      "id": "r01-lowio-muhash",
+      "repeat": 1,
+      "scheme": "muhash",
+      "preset": "lowio",
+      "mutations": 7943840,
+      "phases": {
+        "foreground": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 794624,
+            "read_ops": 0,
+            "write_ops": 66
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 0,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 36,
+            "rocksdb.block.cache.data.miss": 85,
+            "rocksdb.block.cache.filter.miss": 0,
+            "rocksdb.block.cache.index.miss": 0,
+            "rocksdb.bloom.filter.full.positive": 121,
+            "rocksdb.bloom.filter.full.true.positive": 121,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 0,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1094119,
+            "rocksdb.non.last.level.read.count": 85,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 66376440,
+            "rocksdb.wal.synced": 0
+          },
+          "device_interval_ns": 5635314424,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 100.03021208886382,
+            "read_ops": 0.0,
+            "write_ops": 0.008308324437551612
+          }
+        },
+        "drain": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 92028928,
+            "read_ops": 0,
+            "write_ops": 726
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 0,
+            "rocksdb.block.cache.data.miss": 0,
+            "rocksdb.block.cache.filter.miss": 468,
+            "rocksdb.block.cache.index.miss": 468,
+            "rocksdb.bloom.filter.full.positive": 0,
+            "rocksdb.bloom.filter.full.true.positive": 0,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 25488095,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 1163949,
+            "rocksdb.non.last.level.read.count": 7,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 0,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 204595278,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 11584.94229491027,
+            "read_ops": 0.0,
+            "write_ops": 0.09139156881306773
+          }
+        },
+        "total": {
+          "device": {
+            "read_bytes": 0,
+            "write_bytes": 92823552,
+            "read_ops": 0,
+            "write_ops": 792
+          },
+          "engine": {
+            "compaction_jobs": 0,
+            "flush_jobs": 1,
+            "rocksdb.blobdb.blob.file.bytes.read": 0,
+            "rocksdb.blobdb.blob.file.bytes.written": 0,
+            "rocksdb.blobdb.gc.bytes.relocated": 0,
+            "rocksdb.blobdb.gc.num.keys.relocated": 0,
+            "rocksdb.block.cache.data.hit": 36,
+            "rocksdb.block.cache.data.miss": 85,
+            "rocksdb.block.cache.filter.miss": 468,
+            "rocksdb.block.cache.index.miss": 468,
+            "rocksdb.bloom.filter.full.positive": 121,
+            "rocksdb.bloom.filter.full.true.positive": 121,
+            "rocksdb.bloom.filter.useful": 0,
+            "rocksdb.compact.read.bytes": 0,
+            "rocksdb.compact.write.bytes": 0,
+            "rocksdb.error.handler.bg.error.count": 0,
+            "rocksdb.flush.write.bytes": 25488095,
+            "rocksdb.last.level.read.bytes": 0,
+            "rocksdb.last.level.read.count": 0,
+            "rocksdb.no.file.errors": 0,
+            "rocksdb.non.last.level.read.bytes": 2258068,
+            "rocksdb.non.last.level.read.count": 92,
+            "rocksdb.stall.micros": 0,
+            "rocksdb.wal.bytes": 66376440,
+            "rocksdb.wal.synced": 1
+          },
+          "device_interval_ns": 5839909702,
+          "device_per_1k_mutations": {
+            "read_bytes": 0.0,
+            "write_bytes": 11684.972506999135,
+            "read_ops": 0.0,
+            "write_ops": 0.09969989325061934
+          }
+        }
+      }
+    }
+  ]
+}

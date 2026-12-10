@@ -1,0 +1,31 @@
+{
+  "before": {
+    "device": "nvme0n1",
+    "source": "linux-sysfs-block-stat",
+    "scope": "whole-device",
+    "read_ops": 27904459,
+    "read_bytes": 287955063808,
+    "write_ops": 44081676,
+    "write_bytes": 5161716139008,
+    "ops_width_bits": 64,
+    "unix_ns": 1796760396675156412
+  },
+  "after": {
+    "device": "nvme0n1",
+    "source": "linux-sysfs-block-stat",
+    "scope": "whole-device",
+    "read_ops": 27904459,
+    "read_bytes": 287955063808,
+    "write_ops": 44081677,
+    "write_bytes": 5161716143104,
+    "ops_width_bits": 64,
+    "unix_ns": 1796760400676249861
+  },
+  "elapsed_ns": 4001093449,
+  "delta": {
+    "read_bytes": 0,
+    "write_bytes": 4096,
+    "read_ops": 0,
+    "write_ops": 1
+  }
+}

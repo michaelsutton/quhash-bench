@@ -1,0 +1,136 @@
+{
+  "criterion": {
+    "batch_size": "per-iteration",
+    "changes_per_iteration": 76362,
+    "checks_each_sample_final_root": true,
+    "exercised_scopes": {
+      "commitment": {
+        "direct_reads": false
+      },
+      "full": {
+        "direct_reads": false
+      }
+    },
+    "measurement_ms": 200,
+    "samples": 10,
+    "sampling_mode": "flat",
+    "throughput_unit": "accepted UTXO additions plus removals",
+    "warmup_ms": 100
+  },
+  "fixture": {
+    "accepted": 36191,
+    "adds": 40171,
+    "candidate_mass": 0,
+    "candidates": 36200,
+    "commitment_write_batch": {
+      "bytes": 14991290,
+      "operations": 72778
+    },
+    "component_cache_limit_bytes": 104857600,
+    "config": {
+      "block_cache_mib": 32,
+      "cache_entries": 65536,
+      "db_mib": 256,
+      "db_threads": 8,
+      "direct_reads": false,
+      "initial": 2000000,
+      "open_files": 64,
+      "page_size": 64,
+      "parallel_reads": true,
+      "profile": "simpa-1s",
+      "scheme": "page-merge",
+      "scratch": "scratch",
+      "seed": 424242,
+      "threads": 8,
+      "trace": "calibration/simpa-1s.json",
+      "transitions": 16,
+      "warmup": 270
+    },
+    "db_reads": 36167,
+    "disk_spend_lookups": {
+      "deletes": 32995,
+      "found": 32995,
+      "keys": 224355,
+      "puts": 36113
+    },
+    "disk_spend_table": {
+      "bloom_bits_per_key": 10.0,
+      "live_sst_bytes": 38396468,
+      "live_sst_files": 2,
+      "table_properties": "# data blocks=9157; # entries=649111; # deletions=403451; # merge operands=0; # range deletions=0; raw key size=36350216; raw average key size=56.000000; raw value size=0; raw average value size=0.000000; data block size=37447554; index block size (user-key? 2, delta-value? 2)=135032; filter block size=811466; # entries for filter=649111; (estimated) table size=38394052; filter policy name=N/A; prefix extractor name=N/A; column family ID=N/A; column family name=N/A; comparator name=N/A; user defined timestamps persisted=true; largest sequence number in file=18446744073709551615; merge operator name=N/A; property collectors names=N/A; SST file compression algo=N/A; SST file compression options=N/A; creation time=0; time stamp of earliest key=0; time stamp of newest key=0; file creation time=0; slow compression estimated data size=0; fast compression estimated data size=0; DB identity=; DB session identity=; DB host id=; original file number=0; unique ID=N/A; Sequence number to time mapping=; "
+    },
+    "final_db_bytes": 604787871,
+    "final_live": 2029744,
+    "final_queue_spend_index": {
+      "distinct_digests": 213954,
+      "map_capacity_entries": 0,
+      "pending_canceled_pluses": 213954
+    },
+    "final_root": "f6500f30cfefde63afb9bd0e91661ebce9d47f3b74814f85c7043fa0f295ca0d",
+    "frames": 16,
+    "full_write_batch": {
+      "bytes": 20268287,
+      "operations": 149108
+    },
+    "pages": 3626,
+    "pops": 217146,
+    "prepared_fixture": {
+      "file_check": "size and modification time",
+      "full_set_verification": "from prepared build; current replay verifies touched rows and roots",
+      "hit": true,
+      "key": "efe382ebd7903af9517abd4df23eab2a1911db6ea4a476ca267d5f9bdef7c9d2",
+      "setup_ms": 3622
+    },
+    "queue_header_reads": 14,
+    "queue_len": 2641109,
+    "queue_page_reads": 3399,
+    "queue_reopens": [
+      {
+        "phase": "warm",
+        "queue_restore_ns": 64400,
+        "rocksdb_open_ns": 135173100
+      },
+      {
+        "phase": "full-final",
+        "queue_restore_ns": 42200,
+        "rocksdb_open_ns": 46000100
+      },
+      {
+        "phase": "commitment-final",
+        "queue_restore_ns": 37900,
+        "rocksdb_open_ns": 48540200
+      }
+    ],
+    "removes": 36191,
+    "rocksdb_block_cache_capacity_bytes": 33554432,
+    "rocksdb_block_cache_usage_after_replay_bytes": 32908561,
+    "rotated": 155270,
+    "rusty_kaspa_expected": "68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1",
+    "sample_cache_start": "cold application and RocksDB block caches on reopen",
+    "simulated_ns": 17161000000,
+    "sources": 181,
+    "state_fingerprint": "2b6fadfb01c1755e7d78938e179df31032ced8f3f040b663f97669a18fc1f672",
+    "template_files": {
+      "copied_files": 26,
+      "linked_blobs": 0,
+      "linked_ssts": 0
+    },
+    "trace_transitions": 45,
+    "warm_queue_spend_index": {
+      "distinct_digests": 210836,
+      "map_capacity_entries": 0,
+      "pending_canceled_pluses": 210836
+    },
+    "warmup_db_bytes": 583476989,
+    "warmup_live": 2025764,
+    "warmup_pops": 3497436,
+    "warmup_root": "db9e3898e3755b75812bf5d28d05697edc07eb07375b4d3239d647756dc19838",
+    "warmup_state_fingerprint": "08257523be64a975aa8d8d286cd2a386cb1599bc170a081e269d61caf5a09734",
+    "workload_fingerprint": "58447d994012a0f7c0b945647bd7ed4e52b029a5ef4671141cd9d26d21833b81"
+  },
+  "parallel_frames": false,
+  "queue_event_bytes": 49,
+  "queue_hash_bytes": 48,
+  "queue_hash_suite": "blake2b-384/blake2b-256-root",
+  "queue_oneshot": false
+}

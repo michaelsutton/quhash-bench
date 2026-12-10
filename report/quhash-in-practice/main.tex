@@ -1,0 +1,90 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=.85in,bottom=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Evaluating QuHash for UTXO Set Commitments}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Evaluating QuHash for UTXO Set Commitments\par}
+\medskip
+{\small December 2026\par}
+\end{center}
+\begin{abstract}
+We compare QuHash and MuHash as commitments to Kaspa's set of unspent transaction outputs (UTXOs). Both require \(O(1)\) cryptographic operations per creation or spend. QuHash updates a hash-linked queue with ordinary hashes in place of MuHash's large finite-field arithmetic. With 48-byte internal hashes, QuHash used less CPU time and completed updates faster in memory. Alongside the UTXO set, MuHash stores a fixed-size accumulator. QuHash writes queue pages and maintains a spend index, using \(O(n)\) additional space for \(n\) live outputs. In a database replay starting from 50 million UTXOs, the extra I/O outweighed the CPU savings. QuHash processed \({\sim}119{,}000\) UTXO changes per second, roughly half MuHash's throughput. Even in its busiest second, the simulated DAG produced \({\sim}7{,}600\) changes, only 6.4\% of what QuHash could process in one second at its sustained rate.
+\end{abstract}
+
+\section{The QuHash queue and its paged implementation}
+A node maintains the set of unspent transaction outputs (UTXOs). A commitment in a block header lets a joining node verify a snapshot of that entire set against a header it already trusts. This use does not require a short proof for an individual output. QuHash exploits that distinction to support bounded updates using a collision-resistant hash function~\cite{quhash}.
+
+Let \(x\) be the digest of an output identifier and its contents. Each output contributes one creation event \(+x\) and at most one spend event \(-x\), both appended at the tail. After appending a spend, mark \(x\) in the cancellation index and inspect the first six queue entries (or all entries if fewer than six are present). Discard minus entries and marked plus entries, clearing each marker when its plus entry is discarded. Rotate each unmarked plus encountered to the tail in scan order. Its output record stays in the UTXO store. After each update the queue contains at most \(2n\) entries for \(n\) live outputs.
+
+\paragraph{Paging and merge sets.}
+In the paper's construction a tail append or head pop advances the corresponding endpoint by one event hash. The public digest binds both endpoints and the queue length. For a Kaspa block \(B\) with selected parent \(P\), the \emph{merge-set transition} applies accepted changes from \(\mathrm{past}(B)\setminus\mathrm{past}(P)\) to \(P\)'s UTXO state in consensus order. We publish one digest per transition. The replay handles spends before creations within each source group. The event order matters since two histories reaching the same set can produce different queues.
+
+At the end of a transition we pack its remaining new and rotated events, in order, into pages of up to 64 entries. A small source block can share a page with the next block. Workers hash the pages independently and combine their hashes in a binary tree for that transition. The tree root and the page and event counts determine a frame root. One hash links the frame to the previous tail. An empty batch produces no frame. At the head, an offset advances through the oldest frame. Its last pop retires the frame and advances the head hash. The public digest includes the endpoints, logical queue length, frame count, front offset and paging parameters. A verifier recomputes the links and checks that the live outputs correspond exactly to the records whose last event is a plus.
+
+We first compare the CPU cost of MuHash and three QuHash configurations with all inputs in memory. We then examine the cost of persisting the updates and the throughput of the full UTXO store.
+
+\section{CPU cost by commitment and digest}
+Figure~\ref{fig:digest} compares MuHash with three QuHash configurations as the number of workers increases. QuHash uses BLAKE3 or BLAKE2b with 32-byte digests, or BLAKE2b with 48-byte digests. Widening the digest increases both the size of the inputs hashed in the page tree and the size of the records moved through the queue. All three configurations use 64-entry pages and publish a 32-byte commitment.
+
+On a Windows laptop (Intel Core i7-13650HX), we supplied the spent and created UTXO records in memory. Timing covers the commitment update through publication of the digest for each merge set. It includes record hashing and, for QuHash, liveness checks, rotations and page hashing. Input preparation, state reset and database I/O are outside the timed interval.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/resident-cpu-ladder.pdf}
+\caption{Resident commitment updates on Windows, in milliseconds per 1,000 UTXO creations or spends. Elapsed time measures how long the update takes. The dashed horizontal line at 0.5 ms corresponds to two million changes per second. Total CPU work sums execution time across all process threads. Each point is the median of four independent runs. The QuHash labels give the hash function and digest size in bytes.}
+\label{fig:digest}
+\end{figure}
+
+Each process started with 250,000 outputs and applied 45 untimed merge sets. It replayed the next 45 merge sets, comprising 198,596 UTXO changes, on one, two, four or eight Rayon workers. Every implementation processed the same changes in the same order. Measurement order was counterbalanced across runs.
+
+Both schemes use parallel reduction within each merge set and process successive merge sets sequentially. MuHash does roughly four times as much CPU work per change on one worker, giving it more work to distribute. From one to four workers, MuHash sped up \(2.9\times\) and QuHash about \(1.4\times\). Each QuHash variant on one worker still finished sooner than MuHash on eight.
+
+We timed the phases of the two BLAKE2b configurations separately at eight workers. Queue processing, including liveness checks and rotations, accounted for the largest increase, rising from 141 to 167 ns of elapsed time per UTXO change. Page-tree hashing rose from 23 to 29 ns per change. Hashing the UTXO records took 95--96 ns per change at both widths.
+
+\clearpage
+\section{Storage cost and sustained throughput}
+MuHash gives the cost of Kaspa's current commitment. To evaluate QuHash's constant update cost against a hash-based alternative, we compare it with an optimized dense Merkle tree whose update cost is logarithmic in the live set size. Both use BLAKE2b with 48-byte digests.
+
+\subsection{An optimized dense Merkle tree for benchmarking}
+The tree keeps live output digests in consecutive leaf slots. Within a merge set, new outputs fill holes left by spends, and any surplus is appended. If the array shrinks, surviving entries from the tail fill the remaining holes below the new end. This keeps the leaves packed without shifting intervening entries.
+
+In the selected benchmark, each tree parent covers 32 children. This branching factor trades fewer levels (fewer node writes per path update) for more hash input per level. Changing one leaf rehashes \(\lceil\log_{32} n\rceil\) parents for \(n\) live outputs, each over 32 child digests (1,536 bytes). An isolated update thus takes \(O(\log n)\) hash work. Within a merge set, the implementation rehashes each shared parent only once. QuHash's page tree spans one merge set, so its depth is independent of the live set size.
+
+\subsection{Sustained throughput}
+All implementations updated the same RocksDB UTXO store. MuHash~\cite{wuille} also saved a 384-byte accumulator per merge set. QuHash wrote queue pages and updated its spend index.
+
+We replayed counts and timing from a ten-block/s Kaspa simulation with one-second propagation delay, selecting spends uniformly. Starting from 50 million UTXOs, all runs applied 23,175 untimed and 1,800 measured merge sets and reached the same final state. The Linux host used an Intel Core Ultra 9 285, a Samsung 9100 PRO SSD, eight workers and eight RocksDB threads. The \texttt{lowio} preset used a 100 MiB component cache budget (including a 32 MiB block cache) and a common UTXO cache of up to 65,536 records.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.86\linewidth]{figures/uniform-throughput.pdf}
+\caption{One replay per implementation, covering 7.94 million creations and spends. Timing includes the final log sync, flush and outstanding compaction.}
+\label{fig:throughput}
+\end{figure}
+
+MuHash sustained 92\% of the store-only throughput (Figure~\ref{fig:throughput}). It added 702,000 bytes to the 0.504 GiB submitted by the common store. QuHash rotated 15.61 million live entries and submitted an additional 1.45 GiB, including page and index writes. RocksDB flushed 1.97 GiB to storage with QuHash and 0.45 GiB with MuHash.
+
+After batching, the dense tree recomputed 9.87 million parent hashes. It submitted fewer bytes than QuHash and sustained 44,759 changes/s. QuHash was \(2.66\times\) faster on this replay.
+
+Widening BLAKE2b from 32 to 48 bytes adds 1 KiB per full page. In a separate replay starting from two million outputs, the wider digest increased bytes submitted to RocksDB by 31\% and foreground elapsed time by 16\% (two runs per width, eight workers).
+
+\paragraph{Page reuse.}
+A rotation normally copies the event into a new tail page. The reuse variant groups rotated events by the immutable page that originally stored their bytes. If a merge set rotates at least 75\% of that page's original slots, the new page stores a reference and bitmaps identifying the source and destination slots. New events and rotations below the cutoff are written in full. References point directly to the original bytes, even after repeated rotations. This preserves the event order and commitment root. Across three spending patterns and two scan policies, reuse reduced bytes submitted in all six comparisons, but each replay took 3--18\% longer including the final drain.
+
+\paragraph{Adaptive head scans.}
+After appending a spend, let \(L\) be the queue length and \(n\) the remaining live count. The adaptive rule skips the scan if \(L\le\lfloor 1.5n\rfloor\). Otherwise it inspects up to six head entries, stopping early if discards bring the queue down to that threshold. Rotating a live entry leaves \(L\) unchanged. When \(n=0\), the rule uses the ordinary six-entry scan. This changes the logical queue and therefore can change its root. On the uniform replay it cut mean inspections from 6.00 to 4.67 per spend, but throughput fell by 48\%. When spends selected the oldest eligible outputs, inspections fell to 2.33 and throughput rose by 4.7\%.
+
+With the fixed scan and 64-entry pages, QuHash sustained 118,992 changes/s, or 49\% of MuHash's throughput. Peak demand was 7,614 changes in one simulated second, equivalent to 6.4\% of the measured UTXO update capacity.
+
+\begin{thebibliography}{9}
+\bibitem{quhash} O. Newman, M. Sutton and FreshAir08. \emph{QuHash: A Hash-Based Incremental Set Commitment}. Working draft, December 2026.
+\bibitem{wuille} P. Wuille. \emph{Rolling UTXO set hashes}. Bitcoin development mailing list, 2017.
+\end{thebibliography}
+\end{document}
