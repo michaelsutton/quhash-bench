@@ -19,7 +19,7 @@ mod prepared_probe;
 #[command(about = "Account for full-transition RocksDB I/O on one sustained Simpa replay")]
 pub struct IoReplay {
     #[arg(long, value_parser = ["store", "muhash", "dense-32-leaf-cache", "page-merge",
-        "page-merge-disk", "page-merge-reuse75"])]
+        "page-merge-frame", "page-merge-disk", "page-merge-reuse75"])]
     scheme: String,
     #[arg(long, value_parser = ["default", "lowio"])]
     preset: String,

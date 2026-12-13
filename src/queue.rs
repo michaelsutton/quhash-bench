@@ -53,6 +53,11 @@ pub(crate) const META_KEY: &[u8] = b"\xf1quhash";
 const EVENT_PREFIX: u8 = 0xf2;
 const FRAME_PREFIX: u8 = 0xf3;
 const CLEANUP_STEPS: usize = 6;
+// A head read can hold its pinned encoding and decoded events together.
+const HEAD_BUDGET: usize =
+    crate::COMPONENT_CACHE_BYTES - crate::MAX_BLOCK_CACHE_BYTES - size_of::<QueueState>();
+const MAX_PACKED_EVENTS: usize =
+    (HEAD_BUDGET - 8 - HASH_BYTES) / (EVENT_BYTES + size_of::<Event>());
 
 pub(crate) type Digest = [u8; HASH_BYTES];
 type RawIterator<'a> = DBRawIteratorWithThreadMode<'a, DBWithThreadMode<MultiThreaded>>;
@@ -249,6 +254,24 @@ struct Frame {
     encoded_pages: Vec<Vec<u8>>,
 }
 
+// Physical storage only. All three layouts use the same logical pages and root.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum FrameLayout {
+    Pages,
+    Packed,
+    Reuse,
+}
+
+impl FrameLayout {
+    fn tag(self) -> &'static [u8] {
+        match self {
+            Self::Pages => b"",
+            Self::Packed => b"QPF1",
+            Self::Reuse => b"QPR1",
+        }
+    }
+}
+
 impl Frame {
     fn new(events: Vec<Event>, page_size: usize) -> Self {
         #[cfg(feature = "queue-oneshot")]
@@ -265,6 +288,21 @@ impl Frame {
             #[cfg(feature = "queue-oneshot")]
             encoded_pages,
         }
+    }
+
+    fn stage_packed(self, batch: &mut WriteBatch, id: u64) -> Result<()> {
+        ensure!(
+            self.events.len() <= MAX_PACKED_EVENTS,
+            "packed frame exceeds the head cache budget"
+        );
+        let header = self.header.encode();
+        let mut bytes = Vec::with_capacity(header.len() + self.events.len() * EVENT_BYTES);
+        bytes.extend_from_slice(&header);
+        for event in self.events {
+            bytes.extend_from_slice(&event.encode());
+        }
+        batch.put(frame_key(id, 0), bytes);
+        Ok(())
     }
 
     fn stage(self, batch: &mut WriteBatch, id: u64, page_size: usize) {
@@ -317,6 +355,7 @@ struct CachedPage {
 
 pub struct QueueState {
     mode: QueueMode,
+    layout: FrameLayout,
     page_size: usize,
     cursor: Cursor,
     spends: DiskIndex,
@@ -349,20 +388,37 @@ impl QueueState {
     }
 
     pub fn open(store: &Store, mode: QueueMode, page_size: usize) -> Result<Self> {
-        Self::open_layout(store, mode, page_size, false, 0)
+        Self::open_layout(store, mode, page_size, FrameLayout::Pages, 0)
+    }
+
+    pub(crate) fn open_packed(store: &Store, page_size: usize) -> Result<Self> {
+        Self::open_layout(
+            store,
+            QueueMode::PageMerge,
+            page_size,
+            FrameLayout::Packed,
+            0,
+        )
     }
 
     pub(crate) fn open_reuse(store: &Store, page_size: usize) -> Result<Self> {
-        Self::open_layout(store, QueueMode::PageMerge, page_size, true, 0)
+        Self::open_layout(
+            store,
+            QueueMode::PageMerge,
+            page_size,
+            FrameLayout::Reuse,
+            0,
+        )
     }
 
     fn open_layout(
         store: &Store,
         mode: QueueMode,
         page_size: usize,
-        reuse: bool,
+        layout: FrameLayout,
         _retention_transitions: u64,
     ) -> Result<Self> {
+        let reuse = layout == FrameLayout::Reuse;
         ensure!(
             !reuse || cfg!(feature = "page-reuse"),
             "page reuse requires the page-reuse feature"
@@ -371,9 +427,6 @@ impl QueueState {
             !reuse || (mode == QueueMode::PageMerge && page_size <= 64),
             "page reuse requires per-transition pages of at most 64 entries"
         );
-        // A page read can hold its pinned encoding and decoded events together.
-        const HEAD_BUDGET: usize =
-            crate::COMPONENT_CACHE_BYTES - crate::MAX_BLOCK_CACHE_BYTES - size_of::<QueueState>();
         ensure!(page_size > 0, "invalid page size");
         ensure!(
             mode == QueueMode::Event
@@ -389,15 +442,14 @@ impl QueueState {
         store.spend_cf()?;
         let (cursor, legacy_index) = match store.db.get_pinned(META_KEY)? {
             Some(bytes) => {
-                let bytes = if reuse {
-                    bytes
-                        .strip_suffix(b"QPR1")
-                        .context("queue storage layout mismatch")?
-                } else {
-                    bytes.as_ref()
-                };
+                let bytes = bytes
+                    .strip_suffix(layout.tag())
+                    .context("queue storage layout mismatch")?;
                 let (encoded, legacy) = if has_legacy_ram_cursor(bytes) {
-                    ensure!(!reuse, "legacy queue format requires literal pages");
+                    ensure!(
+                        layout == FrameLayout::Pages,
+                        "legacy queue format requires literal pages"
+                    );
                     (bytes, true)
                 } else {
                     index.decode(bytes)?
@@ -408,6 +460,7 @@ impl QueueState {
         };
         let mut state = Self {
             mode,
+            layout,
             page_size,
             cursor,
             spends: index,
@@ -475,6 +528,7 @@ impl QueueState {
                 self.cursor,
                 self.page_size,
                 self.cached_page.take(),
+                self.layout == FrameLayout::Packed,
                 parallel_frames,
             );
             self.spends.apply(
@@ -495,7 +549,7 @@ impl QueueState {
             #[cfg(feature = "parallel-frames")]
             work.hash_deferred_frames();
             self.last_page_reads = (work.page_reads, work.header_reads);
-            (self.cursor, self.cached_page) = work.finish(batch);
+            (self.cursor, self.cached_page) = work.finish(batch)?;
         }
         stats.len = self.cursor.len;
         batch.put(META_KEY, self.metadata());
@@ -513,11 +567,8 @@ impl QueueState {
         meta
     }
 
-    fn append_layout_tag(&self, _meta: &mut Vec<u8>) {
-        #[cfg(feature = "page-reuse")]
-        if self.physical.is_some() {
-            _meta.extend_from_slice(b"QPR1");
-        }
+    fn append_layout_tag(&self, meta: &mut Vec<u8>) {
+        meta.extend_from_slice(self.layout.tag());
     }
 
     #[cfg(feature = "page-reuse")]
@@ -526,6 +577,9 @@ impl QueueState {
     }
 
     fn page_reader(&self) -> OpeningPageReader {
+        if self.layout == FrameLayout::Packed {
+            return OpeningPageReader::Packed(Vec::new());
+        }
         #[cfg(feature = "page-reuse")]
         if self.physical.is_some() {
             return OpeningPageReader::Views(reuse::Reader::default());
@@ -537,7 +591,7 @@ impl QueueState {
         self.cursor.commitment(self.mode, self.page_size as u64)
     }
 
-    /// Logical RocksDB Gets for durable head pages and frame headers on the last update.
+    /// RocksDB Gets for payloads and separate headers. A packed frame is one payload Get.
     pub fn last_page_reads(&self) -> (u64, u64) {
         self.last_page_reads
     }
@@ -555,7 +609,7 @@ impl QueueState {
             let mut page_reader = self.page_reader();
             let mut remaining = self.cursor.len;
             for id in self.cursor.first..self.cursor.next {
-                let header = read_header(&store.db, id)?;
+                let header = page_reader.header(&store.db, id)?;
                 let skip = if id == self.cursor.first {
                     self.cursor.skip
                 } else {
@@ -654,7 +708,7 @@ impl QueueState {
         } else {
             let mut page_reader = self.page_reader();
             for id in in_order(state.first..state.next, REVERSE) {
-                let header = read_header(db, id)?;
+                let header = page_reader.header(db, id)?;
                 let skip = if id == state.first { state.skip } else { 0 };
                 ensure!(
                     skip < header.count && header.count - skip <= left,
@@ -682,11 +736,23 @@ impl QueueState {
 
 enum OpeningPageReader {
     Literal,
+    Packed(Vec<Event>),
     #[cfg(feature = "page-reuse")]
     Views(reuse::Reader),
 }
 
 impl OpeningPageReader {
+    fn header(&mut self, db: &DB, frame: u64) -> Result<FrameHeader> {
+        if let Self::Packed(events) = self {
+            // Release the previous frame before pinning and decoding the next.
+            *events = Vec::new();
+            let (header, decoded) = read_packed(db, frame)?;
+            *events = decoded;
+            return Ok(header);
+        }
+        read_header(db, frame)
+    }
+
     fn read(
         &mut self,
         db: &DB,
@@ -697,6 +763,10 @@ impl OpeningPageReader {
     ) -> Result<Vec<Event>> {
         match self {
             Self::Literal => read_page(db, frame, page, header, size),
+            Self::Packed(events) => {
+                let start = page as usize * size;
+                Ok(events[start..(start + size).min(events.len())].to_vec())
+            }
             #[cfg(feature = "page-reuse")]
             Self::Views(reader) => Ok(reader
                 .read(db, frame, page, header, size)?
@@ -856,6 +926,7 @@ struct PageWork<'a> {
     durable_first: u64,
     durable_next: u64,
     page_size: usize,
+    packed: bool,
     cached_page: Option<CachedPage>,
     page_reads: u64,
     header_reads: u64,
@@ -871,6 +942,7 @@ impl<'a> PageWork<'a> {
         cursor: Cursor,
         page_size: usize,
         cached_page: Option<CachedPage>,
+        packed: bool,
         _parallel_frames: bool,
     ) -> Self {
         Self {
@@ -879,6 +951,7 @@ impl<'a> PageWork<'a> {
             durable_first: cursor.first,
             durable_next: cursor.next,
             page_size,
+            packed,
             cached_page,
             page_reads: 0,
             header_reads: 0,
@@ -929,33 +1002,45 @@ impl<'a> PageWork<'a> {
         }
     }
 
-    fn finish(self, batch: &mut WriteBatch) -> (Cursor, Option<CachedPage>) {
+    fn finish(self, batch: &mut WriteBatch) -> Result<(Cursor, Option<CachedPage>)> {
         let retired_end = self.cursor.first.min(self.durable_next);
         if self.durable_first < retired_end {
             batch.delete_range(frame_key(self.durable_first, 0), frame_key(retired_end, 0));
         }
         for (id, frame) in self.staged_frames {
-            frame.stage(batch, id, self.page_size);
+            if self.packed {
+                frame.stage_packed(batch, id)?;
+            } else {
+                frame.stage(batch, id, self.page_size);
+            }
         }
-        (self.cursor, self.cached_page)
+        Ok((self.cursor, self.cached_page))
     }
 
     fn durable_event(&mut self, id: u64, skip: u64) -> Result<(FrameHeader, Event)> {
-        let page = skip / self.page_size as u64;
-        let offset = (skip % self.page_size as u64) as usize;
+        let (page, offset) = if self.packed {
+            (0, skip as usize)
+        } else {
+            (skip / self.page_size as u64, skip as usize % self.page_size)
+        };
         if !self
             .cached_page
             .as_ref()
             .is_some_and(|cached| cached.frame == id && cached.page == page)
         {
-            let header = match self.cached_page.take() {
-                Some(cached) if cached.frame == id => cached.header,
-                _ => {
-                    self.header_reads += 1;
-                    read_header(self.db, id)?
-                }
+            let (header, events) = if self.packed {
+                read_packed(self.db, id)?
+            } else {
+                let header = match self.cached_page.take() {
+                    Some(cached) if cached.frame == id => cached.header,
+                    _ => {
+                        self.header_reads += 1;
+                        read_header(self.db, id)?
+                    }
+                };
+                let events = read_page(self.db, id, page, header, self.page_size)?;
+                (header, events)
             };
-            let events = read_page(self.db, id, page, header, self.page_size)?;
             self.page_reads += 1;
             self.cached_page = Some(CachedPage {
                 frame: id,
@@ -1062,6 +1147,22 @@ fn read_header(db: &DB, id: u64) -> Result<FrameHeader> {
     )
 }
 
+fn read_packed(db: &DB, id: u64) -> Result<(FrameHeader, Vec<Event>)> {
+    let bytes = db
+        .get_pinned(frame_key(id, 0))?
+        .context("missing packed queue frame")?;
+    let (header, payload) = bytes
+        .split_at_checked(8 + HASH_BYTES)
+        .context("truncated packed queue frame")?;
+    let header = FrameHeader::decode(header)?;
+    ensure!(
+        header.count <= MAX_PACKED_EVENTS as u64
+            && payload.len() == header.count as usize * EVENT_BYTES,
+        "invalid packed queue frame length"
+    );
+    Ok((header, decode_events(payload)?))
+}
+
 fn read_page(
     db: &DB,
     id: u64,
@@ -1082,7 +1183,11 @@ fn read_page(
         bytes.len() == count * EVENT_BYTES,
         "invalid queue page length"
     );
-    let mut events = Vec::with_capacity(count);
+    decode_events(&bytes)
+}
+
+fn decode_events(bytes: &[u8]) -> Result<Vec<Event>> {
+    let mut events = Vec::with_capacity(bytes.len() / EVENT_BYTES);
     for encoded in bytes.chunks_exact(EVENT_BYTES) {
         events.push(Event::decode(encoded)?);
     }
@@ -1522,7 +1627,9 @@ mod tests {
         let mut literal = Store::open_with_spends(dirs[0].path(), 0, 16, 1, Default::default())?;
         let mut views = Store::open_with_spends(dirs[1].path(), 0, 16, 1, Default::default())?;
         let mut plain = QueueState::open(&literal, QueueMode::PageMerge, 4)?;
-        let open_views = |db: &Store| QueueState::open_layout(db, QueueMode::PageMerge, 4, true, 1);
+        let open_views = |db: &Store| {
+            QueueState::open_layout(db, QueueMode::PageMerge, 4, FrameLayout::Reuse, 1)
+        };
         let mut queue = open_views(&views)?;
         let transitions = [
             vec![group(&[], &(0..24).collect::<Vec<_>>())],
@@ -1770,6 +1877,48 @@ mod tests {
         );
         store.commit(batch)?;
         assert_eq!(store.db.get_cf(&cf, key)?.as_deref(), Some([].as_slice()));
+        Ok(())
+    }
+
+    #[test]
+    fn packed_frames_resume_inside_a_page_and_cache_the_remaining_frame() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let mut store = Store::open_with_spends(dir.path(), 0, 16, 1, Default::default())?;
+        let mut queue = QueueState::open_packed(&store, 4)?;
+        let mut reference = RamQueueState::new(4)?;
+        let steps = [
+            group(&[], &(0..19).collect::<Vec<_>>()),
+            group(&[18], &[]),
+            group(&[17], &[]),
+            group(&[16], &[]),
+            group(&[15], &[]),
+        ];
+        for (step, group) in steps.iter().enumerate() {
+            let mut batch = WriteBatch::default();
+            let groups = std::slice::from_ref(group);
+            assert_eq!(
+                queue.advance(&store, groups, &mut batch)?,
+                reference.advance(groups)?
+            );
+            store.apply(&mut batch, group)?;
+            store.commit(batch)?;
+            queue.verify(&store)?;
+            if step == 0 {
+                assert!(store.db.get(frame_key(0, 1))?.is_none());
+                assert!(QueueState::open_disk(&store, 4).is_err());
+            }
+            if step == 1 {
+                assert_eq!(queue.cursor.skip, 6);
+                queue = QueueState::open_packed(&store, 4)?;
+            }
+            if step == 2 {
+                assert_eq!(queue.last_page_reads(), (1, 0));
+            }
+            if step == 3 {
+                assert_eq!(queue.last_page_reads(), (0, 0));
+            }
+        }
+        assert!(store.db.get(frame_key(0, 0))?.is_none());
         Ok(())
     }
 

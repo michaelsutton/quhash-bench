@@ -38,6 +38,7 @@ pub enum Scheme {
     Event,
     PageBlock,
     PageMerge,
+    PageMergeFrame,
     PageMergeDisk,
     #[serde(rename = "page-merge-reuse75")]
     PageMergeReuse75,
@@ -58,6 +59,7 @@ impl Scheme {
             Self::Event
                 | Self::PageBlock
                 | Self::PageMerge
+                | Self::PageMergeFrame
                 | Self::PageMergeDisk
                 | Self::PageMergeReuse75
         )
@@ -70,6 +72,7 @@ impl Scheme {
             "event" => Self::Event,
             "page-block" => Self::PageBlock,
             "page-merge" => Self::PageMerge,
+            "page-merge-frame" => Self::PageMergeFrame,
             "page-merge-disk" => Self::PageMergeDisk,
             "page-merge-reuse75" => Self::PageMergeReuse75,
             "dense-32" => Self::Dense32,
@@ -96,6 +99,7 @@ impl Scheme {
             Self::Event => "event",
             Self::PageBlock => "page-block",
             Self::PageMerge => "page-merge",
+            Self::PageMergeFrame => "page-merge-frame",
             Self::PageMergeDisk => "page-merge-disk",
             Self::PageMergeReuse75 => "page-merge-reuse75",
             Self::Dense32 => "dense-32",
@@ -236,6 +240,7 @@ impl Engine {
             Scheme::Dense32Hot => Self::Dense(DiskDense::open_hot(db)?),
             Scheme::Dense32HotSlots => Self::Dense(DiskDense::open_hot_slots(db)?),
             Scheme::Dense32LeafCache => Self::Dense(DiskDense::open_leaf_cache(db)?),
+            Scheme::PageMergeFrame => Self::Queue(QueueState::open_packed(db, page_size)?),
             Scheme::PageMergeDisk => Self::Queue(QueueState::open_disk(db, page_size)?),
             Scheme::PageMergeReuse75 => Self::Queue(QueueState::open_reuse(db, page_size)?),
             kind => {
