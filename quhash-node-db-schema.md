@@ -55,9 +55,28 @@ Cursor {
 - `frame_count` includes a partially consumed head frame. `skip` counts consumed events in that frame. The active event count is `length = sum(retained event counts) - skip`.
 - `next_seq` is the local ordinal of the next frame to append. The oldest ordinal is `first_seq = next_seq - frame_count`. For a nonempty queue, `last_key = (next_seq - 1, tail_hash)` and `skip < oldest.events.len()`. Only an append advances `next_seq`.
 - In an empty queue, `length = frame_count = skip = 0` and `head_hash = tail_hash`. That boundary can be non-genesis.
-- The block header commits to `H32_QuHashRoot(0x02 | u64le(64) | head_hash | u64le(length) | u64le(frame_count) | u64le(skip) | tail_hash)`. The hash functions use domain-separated BLAKE2b. Ordinals are assigned locally.
 
 > **Shared frame history.** Two blocks can point into the same head frame at different `skip` offsets. Keeping the frame intact lets either block recover its queue from a 128-byte cursor and the shared frame store.
+
+#### Block header commitment
+
+After applying the block's merge set to its selected parent's queue, hash the resulting cursor into the header's 32-byte `utxo_commitment` field.
+
+```text
+utxo_commitment = H32_QuHashRoot(
+    0x02 | u64le(64) | head_hash
+    | u64le(length) | u64le(frame_count) | u64le(skip)
+    | tail_hash
+)
+```
+
+The hashes use domain-separated BLAKE2b. `0x02` identifies the per-merge-set frame format and `64` is the page size in events. The local ordinal `next_seq` is excluded.
+
+> **Frame count.** In the [QuHash paper](https://arxiv.org/abs/2612.16808), each event contributes one hash-chain link. Here, each link covers a variable-size frame, allowing its pages to be hashed in parallel.
+>
+> Consequently, the queue length no longer determines the number of links between the head and tail. Committing to `frame_count` preserves this information and allows a syncing node to determine in advance how many frames to request.
+>
+> Each link additionally commits to the number of events in its frame.
 
 ### `ActiveFrame`
 
